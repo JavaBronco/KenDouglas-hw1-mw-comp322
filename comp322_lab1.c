@@ -77,6 +77,7 @@ void destroy_descendants_recursive(ChildNode *list) {
 }
 
 void create_child() {
+    printf("Enter parent process index: ");
     int p;
     if (scanf("%d", &p) != 1) return;
     if (p < 0 || p >= MAX_PROCESSES || pcbs[p] == NULL) {
@@ -100,6 +101,7 @@ void create_child() {
 }
 
 void destroy_descendants_of_parent() {
+    printf("Enter process index: ");
     int p;
     if (scanf("%d", &p) != 1) return;
     if (p < 0 || p >= MAX_PROCESSES || pcbs[p] == NULL) {
@@ -133,7 +135,14 @@ void free_all() {
 int main() {
     for (int i = 0; i < MAX_PROCESSES; ++i) pcbs[i] = NULL;
     int choice;
-    while (scanf("%d", &choice) == 1) {
+    while (1) {
+        printf("Menu:\n");
+        printf("1. Initialize hierarchy\n");
+        printf("2. Create child\n");
+        printf("3. Destroy descendants\n");
+        printf("4. Quit\n");
+        printf("Enter choice: ");
+        if (scanf("%d", &choice) != 1) break;
         switch (choice) {
             case 1:
                 init_hierarchy();
@@ -148,7 +157,6 @@ int main() {
                 free_all();
                 return 0;
             default:
-                /* ignore unknown choices */
                 break;
         }
     }
